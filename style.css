@@ -1091,3 +1091,35 @@ header::after {
         scroll-behavior: auto;
     }
 }
+
+#sec-remitente .encabezado-remitente {
+    --ancho: clamp(95px, 16vw, 160px);
+    --margen: 40px; /* igualalo al padding lateral de .pergamino-contenido */
+    display: grid;
+    grid-template-columns: var(--ancho) 1fr var(--ancho); /* mantiene el título centrado */
+    align-items: start;
+}
+
+#sec-remitente .avatar-remitente {
+    width: var(--ancho);
+    height: auto;
+    /* alinea el corte recto del dibujo con el borde del pergamino */
+    margin-left: calc(-1 * var(--margen) - var(--ancho) * 0.093);
+    animation: asomarse .8s ease-out .2s both;
+}
+
+@keyframes asomarse {
+    from { opacity: 0; transform: translateX(-60px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 600px) {
+    #sec-remitente .encabezado-remitente {
+        --margen: 20px;
+        grid-template-columns: var(--ancho) 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #sec-remitente .avatar-remitente { animation: none; }
+}

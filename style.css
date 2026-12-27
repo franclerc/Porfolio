@@ -1213,3 +1213,8 @@ header::after {
         font-size: 1.05rem;
     }
 }
+
+#sec-diseno .encabezado-remitente {
+    display: block;
+    text-align: center;
+}

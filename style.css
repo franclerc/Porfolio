@@ -874,8 +874,8 @@ header::after {
         display: none;
     }
 
-    /* Sobres: solo con "Explorar" o con una carta de proyecto abierta (no con "Conocerme") */
-    body:has(#explorar:target, .seccion-oculta:not(#sec-remitente):target) .seccion-descubrir {
+    /* Sobres: solo con "Explorar" o con una carta de proyecto abierta (no con "Conocerme" ni "Diseño") */
+    body:has(#explorar:target, .seccion-oculta:not(#sec-remitente):not(#sec-diseno):target) .seccion-descubrir {
         display: block;
     }
 
@@ -1092,18 +1092,21 @@ header::after {
     }
 }
 
-#sec-remitente .encabezado-remitente {
+
+/* =============================================
+   ENCABEZADO DE CARTAS "QUÉ HAGO" (Remitente + Diseño)
+============================================= */
+.encabezado-remitente {
     --ancho: clamp(95px, 16vw, 160px);
-    --margen: 40px; /* igualalo al padding lateral de .pergamino-contenido */
+    --margen: 40px;
     display: grid;
-    grid-template-columns: var(--ancho) 1fr var(--ancho); /* mantiene el título centrado */
+    grid-template-columns: var(--ancho) 1fr var(--ancho);
     align-items: start;
 }
 
-#sec-remitente .avatar-remitente {
+.avatar-remitente {
     width: var(--ancho);
     height: auto;
-    /* alinea el corte recto del dibujo con el borde del pergamino */
     margin-left: calc(-1 * var(--margen) - var(--ancho) * 0.093);
     animation: asomarse .8s ease-out .2s both;
 }
@@ -1114,12 +1117,99 @@ header::after {
 }
 
 @media (max-width: 600px) {
-    #sec-remitente .encabezado-remitente {
+    .encabezado-remitente {
         --margen: 20px;
         grid-template-columns: var(--ancho) 1fr;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    #sec-remitente .avatar-remitente { animation: none; }
+    .avatar-remitente { animation: none; }
+}
+
+
+/* =============================================
+   CELDAS (mobile primero: 1 columna)
+============================================= */
+.cuadrados {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 10px 0;
+}
+
+.cuadrados > div {
+    background-color: var(--grisFondoP);
+    padding: 24px 20px;
+    text-align: center;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.cuadrados img {
+    width: clamp(40px, 12vw, 56px);
+    height: auto;
+    margin-bottom: 12px;
+    filter: sepia(0.5);
+}
+
+.cuadrados h3 {
+    text-transform: uppercase;
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    font-family: var(--f-acentos);
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--marronPergamino);
+    display: block;
+    width: fit-content;
+    padding-bottom: 5px;
+    color: var(--marronPergamino);
+}
+
+.cuadrados p {
+    font-size: clamp(0.88rem, 1.5vw, 0.95rem);
+    font-family: var(--f-cuerpo);
+    line-height: 1.5;
+    color: var(--marronPergamino);
+}
+
+/* Tablet y escritorio: vuelve a 2 columnas */
+@media (min-width: 600px) {
+    .cuadrados {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+        padding: 20px;
+    }
+
+    .cuadrados > div {
+        padding: 30px;
+    }
+}
+
+@media (max-width: 600px) {
+    .encabezado-remitente {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 0.5rem;
+    }
+
+    .avatar-remitente {
+         display: none;
+    }
+
+    .encabezado-remitente .titulo-pergamino {
+        margin-top: 0;
+        font-size: 1.65rem;
+        line-height: 1.2;
+    }
+
+    .encabezado-remitente .subtitulo-pergamino {
+        font-size: 1.05rem;
+    }
 }
